@@ -14,7 +14,7 @@ const Createplan = () => {
         text-center rounded-md items-center sm:text-left sm:items-start sm:px-10 md:px-14 lg:px-20"
       >
         <h1 className='text-5xl text-white md:text-6xl lg:text-7xl'>Create a plan</h1>
-        <p className='text-[var(--color-primary)] sm:max-w-[400px]'>Build a subscription plan that best fits your needs. We offer an assortment of the best artisan coffees from around the globe delivered fresh to your door.</p>
+        <p className='text-[var(--color-primary)] sm:max-w-100'>Build a subscription plan that best fits your needs. We offer an assortment of the best artisan coffees from around the globe delivered fresh to your door.</p>
       </div>
       <CreatePlanSteps />
       <PlanForm />

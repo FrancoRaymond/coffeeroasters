@@ -1,9 +1,11 @@
-import React,{ useState } from 'react'
+import React, { useState } from 'react'
 import { questions } from '../../assets/data/data'
 import Summary from './Summary';
 
 const PlanForm = () => {
   const [answers, setAnswers] = useState({});
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [orderSummary, setOrderSummary] = useState('');
 
   const handleSelect = (questionId, option) => {
     setAnswers(prev => ({ ...prev, [questionId]: option }));
@@ -11,8 +13,13 @@ const PlanForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const summary = document.getElementById('summary').innerText
-    alert("Order confirmed!" + summary);  
+    const summaryEl = document.getElementById('summary');
+    setOrderSummary(summaryEl ? summaryEl.innerText : '');
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
   };
 
   return (
@@ -47,7 +54,7 @@ const PlanForm = () => {
               </div>
             ))
           }
-          <Summary answers={answers} /> 
+          <Summary answers={answers} />
           <button
             type="submit"
             className="lg:w-fit lg:ml-auto"
@@ -55,7 +62,41 @@ const PlanForm = () => {
             Create plan
           </button>
         </form>
-      </div> 
+      </div>
+
+      {isModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="plan-modal-title"
+          onClick={closeModal}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-lg bg-white p-6 text-gray-800 shadow-xl"
+          >
+            <h2
+              id="plan-modal-title"
+              className="text-2xl font-medium text-[var(--color-third)]"
+            >
+              Order confirmed!
+            </h2>
+            <p className="mt-4 whitespace-pre-line text-gray-700">
+              {orderSummary}
+            </p>
+            <div className="mt-6 flex justify-end">
+              <button
+                type="button"
+                onClick={closeModal}
+                className="rounded-lg bg-[var(--color-accent)] px-6 py-3 text-white cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
